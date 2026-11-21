@@ -1,22 +1,34 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useState } from 'react'
 import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Header from './components/header'
+import { useDispatch } from 'react-redux'
+import { getWatchList } from './redux/actions'
+import Home from './pages/home'
+import Movie from './pages/movie'
+import WatchList from './pages/watch-list'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const dispatch = useDispatch()
+
+  useEffect(()=>{
+    dispatch(getWatchList())
+  },[])
 
   return (
-    <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center gap-5">
-      <h1 className="text-5xl font-bold text-white">
-        Tailwind  🚀
-      </h1>
+    <BrowserRouter>
+      <div className="flex flex-col min-h-screen padding">
+        <Header />
 
-      <button className="bg-red-500 hover:bg-red-700 text-white px-8 py-4 rounded-xl shadow-lg transition">
-        Test 
-      </button>
-    </div>
+        <main className='flex-1'>
+          <Routes>
+              <Route path='/' element={<Home />}/>
+              <Route path='/movie/:id' element={<Movie />}/>
+              <Route path='/watch-list' element={<WatchList />}/>
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   );
 }
 
