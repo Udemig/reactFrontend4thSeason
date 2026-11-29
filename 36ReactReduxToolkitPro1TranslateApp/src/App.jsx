@@ -1,24 +1,45 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import { useDispatch } from 'react-redux'
+import { getLanguages } from './redux/actions'
+import Header from './components/header'
+import LanguageSelector from './components/language-selector'
+import TextContainer from './components/text-container'
+import Button from './components/button'
+import History from './components/history'
+import Footer from './components/footer'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(getLanguages())
+  }, [])
 
   return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-      <div className="bg-white p-8 rounded-xl shadow-lg text-center">
-        <h1 className="text-3xl font-bold text-blue-600 mb-4">
-          Hello Tailwind CSS!
-        </h1>
+     <div className="bg-linear-to-br from-zink-900 via-zinc-800 to-zinc-900 min-h-screen text-white grid place-items-center">
+      <div className="mx-auto px-4 w-full py-8">
+        <div className="max-w-6xl w-full mx-auto space-y-8">
+          <Header />
 
-        <button className="bg-blue-500 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition">
-          Click Me
-        </button>
+          <div className="bg-zinc-800/50 backdrop-blue-sm rounded-2xl border border-zinc-700/50 shadow-2xl p-6">
+            <LanguageSelector />
+
+            <TextContainer />
+
+            <Button />
+          </div>
+
+          <History />
+
+          <Footer />
+        </div>
       </div>
-    </div>
+     </div>
   )
 }
 
