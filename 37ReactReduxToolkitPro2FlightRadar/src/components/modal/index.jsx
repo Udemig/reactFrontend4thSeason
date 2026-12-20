@@ -2,12 +2,12 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { getDetail } from '../../redux/actions'
 import Head from './head'
-import { Loader } from 'lucide-react'
 import Error from "../error";
 import Gallery from './gallery'
 import Airport from './airport'
 import Time from './time'
 import Aircraft from './aircraft'
+import Loader from "../loader";
 
 const Modal = () => {
 

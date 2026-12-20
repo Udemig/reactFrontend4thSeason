@@ -1,8 +1,32 @@
 import React from 'react'
+import { formatDate } from "../../utils/helpers";
+import c from "../../utils/null-check";
 
-const Time = () => {
+
+const Time = ({timeData}) => {
   return (
-    <div>Time</div>
+    <div className='grid grid-cols-2 p-3 rounded-2xl bg-white/1 border border-white/8 font-semibold'>
+      <div className="flex justify-between p-3 border-b border-r border-white/10"> 
+        <span className="text-sm text-white/80">Scheduled</span>
+        <span>{c(formatDate(timeData?.scheduled?.departure))}</span>
+      </div>
+
+      <div className="flex justify-between p-3 border-b border-white/10"> 
+        <span className="text-sm text-white">Scheduled</span>
+        <span>{c(formatDate(timeData?.scheduled?.arrival))}</span>
+      </div>
+
+      <div className="flex justify-between p-3 border-r border-white/10"> 
+        <span className="text-sm text-white">Real</span>
+        <span>{c(formatDate(timeData?.real?.departure))}</span>
+      </div>
+
+      <div className="flex justify-between p-3"> 
+        <span className="text-sm text-white">Estimated</span>
+        <span>{c(formatDate(timeData?.estimated?.arrival))}</span>
+      </div>
+
+    </div>
   )
 }
 

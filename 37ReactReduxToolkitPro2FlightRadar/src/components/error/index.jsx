@@ -1,8 +1,11 @@
 import React from 'react'
 
-const Error = () => {
+const Error = ({message}) => {
   return (
-    <div>Error</div>
+    <div className='flex flex-col items-center justify-center h-full gap-4'>
+      <b className="text-lg">Not info from the flight</b>
+      <p>{message}</p>
+    </div>
   )
 }
 

@@ -2,7 +2,11 @@ import React from 'react'
 
 const Loader = () => {
   return (
-    <div>Loader</div>
+    <div className={`flex flex-col items-center justify-center flex-1 h-full`}>
+      <div className="loader">
+        <span></span>
+      </div>
+    </div>
   )
 }
 
